@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Beyond the Desk"
-subtitle: "Eleven years in an orchestra pit, a few years on set, and the teams in between."
+subtitle: "Eleven years in an orchestra pit, a few years on set, a globe full of pins, and the teams in between."
 eyebrow: "Off the clock"
 permalink: /hobbies/
 ---
@@ -38,10 +38,24 @@ permalink: /hobbies/
 
 <p style="text-indent: 0em; margin-bottom: 10px; margin-top: 0;">
     <img src="/images/hobbies/snorkeling.jpg" alt="Snorkeling" class="floatpic" />
-    I have snorkelled off Kota Kinabalu in Malaysia and Hurghada on Egypt's Red Sea coast, and I hope to reach a good many more diving destinations in the years ahead.
+    I have snorkelled off <a href="#touring/kota-kinabalu">Kota Kinabalu</a> in Malaysia and <a href="#touring/hurghada">Hurghada</a> on Egypt's Red Sea coast, and I hope to reach a good many more diving destinations in the years ahead.
 </p>
 
 </div>
+
+<div style="clear: both;"></div>
+
+## Touring
+
+<div style="text-align: justify;">
+
+<p style="text-indent: 0em; margin-bottom: 0; margin-top: 0;">
+    A travel journal in the shape of a globe: every pin is a place I have been, from the Nile and the Red Sea to the grasslands of the Tian Shan, the old towns of Jiangnan and the river cities of the American heartland. Turn the globe, zoom in, and open a pin for notes and photos.
+</p>
+
+</div>
+
+{% include travel-globe.html %}
 
 ## Other Roles
 

@@ -1,0 +1,571 @@
+# --------------------------------------------------------------------------
+#  Touring 旅行地图 —— Beyond the Desk 页面里那个可以转、可以缩放的地球
+#  页面组件：_includes/travel-globe.html   逻辑：assets/js/travel-globe.js
+#
+#  一次旅行 = trips 下的一块；一个地点 = places 下的一块。
+#  页面上的列表按 date 从新到旧自动排序，地点按这里写的顺序排。
+#
+#  trips:
+#    - id: egypt              # 唯一标识，只用英文小写和连字符
+#      title: "Egypt"         # 旅行标题（英文）
+#      title_zh: "埃及"
+#      region: "..."          # 标题下面那行小字
+#      date: "2026-01"        # 排序用，写 年-月 或 年；一定加引号
+#      when: "Jan 2026"       # 页面上显示的时间
+#      summary: >             # 点开这次旅行时显示的一两句话
+#        ...
+#      kind: base             # 可选：base = 现在住的地方（固定排第一）
+#                             #       hometown = 家乡（深色标记）
+#      places:
+#        - id: cairo          # 唯一标识，也是分享链接 /hobbies/#touring/cairo
+#          name: "Cairo"
+#          name_zh: "开罗"
+#          country: "Egypt"   # 统计"去过几个国家"用，同一个国家写法保持一致
+#          coords: [31.2357, 30.0444]   # [经度, 纬度] —— 经度在前！
+#          zoom: 9            # 可选：点开时地图放大到多少（默认 5.5）
+#          badge: "..."       # 可选：标题旁边的小标签
+#          current: true      # 可选：脉冲圆点，表示"现在在这里"
+#          note: >            # 点开地点后显示的描述，换成你自己的话
+#            ...
+#          photos:            # 可选：照片放进 images/travel/<地点id>/
+#            - src: /images/travel/cairo/pyramids.jpg
+#              caption: "Giza, at dawn"
+#
+#  现在的 note 都是对地点本身的简短介绍，留着当占位，随时改成你自己的游记。
+# --------------------------------------------------------------------------
+
+trips:
+
+  - id: illinois
+    kind: base
+    title: "Illinois"
+    title_zh: "伊利诺伊"
+    region: "Home base · Champaign and Chicago"
+    date: "2025-08"
+    when: "Since 2025"
+    summary: >
+      Where I live and study now: the University of Illinois campus in
+      Champaign, a couple of hours south of Chicago.
+    places:
+      - id: champaign
+        name: "Champaign"
+        name_zh: "香槟"
+        country: "United States"
+        coords: [-88.2434, 40.1164]
+        zoom: 9
+        current: true
+        badge: "Currently here"
+        note: >
+          Home of the University of Illinois Urbana-Champaign, where I am
+          studying for the MSFE.
+        photos: []
+
+      - id: chicago
+        name: "Chicago"
+        name_zh: "芝加哥"
+        country: "United States"
+        coords: [-87.6298, 41.8781]
+        zoom: 9
+        note: >
+          About 220 km north of campus: the lakefront, the Loop, and some of
+          the best architecture in America.
+        photos: []
+
+  - id: heartland
+    title: "Heartland Cities"
+    title_zh: "美国中南部五城"
+    region: "Tennessee · Indiana · Missouri · Kentucky"
+    date: "2026-11"
+    when: "Nov 2026"
+    summary: >
+      Five river cities of the American heartland: country music and the
+      blues, the Speedway, the Gateway Arch and bourbon country.
+    places:
+      - id: nashville
+        name: "Nashville"
+        name_zh: "纳什维尔"
+        country: "United States"
+        coords: [-86.7816, 36.1627]
+        zoom: 9
+        note: >
+          Tennessee's capital and America's "Music City": honky-tonks on
+          Lower Broadway, the Ryman Auditorium and the Country Music Hall of
+          Fame.
+        photos: []
+
+      - id: indianapolis
+        name: "Indianapolis"
+        name_zh: "印第安纳波利斯"
+        country: "United States"
+        coords: [-86.1581, 39.7684]
+        zoom: 9
+        note: >
+          Indiana's capital, laid out around Monument Circle, and home of the
+          Indianapolis Motor Speedway, where the Indy 500 has run since 1911.
+        photos: []
+
+      - id: st-louis
+        name: "St. Louis"
+        name_zh: "圣路易斯"
+        country: "United States"
+        coords: [-90.1994, 38.6270]
+        zoom: 9
+        note: >
+          On the Mississippi just below its meeting with the Missouri. The
+          Gateway Arch marks the city's old role as the gateway to the West.
+        photos: []
+
+      - id: louisville
+        name: "Louisville"
+        name_zh: "路易维尔"
+        country: "United States"
+        coords: [-85.7585, 38.2527]
+        zoom: 9
+        note: >
+          Kentucky's largest city, on the Ohio River: Churchill Downs, home of
+          the Kentucky Derby, and the doorway to bourbon country.
+        photos: []
+
+      - id: memphis
+        name: "Memphis"
+        name_zh: "孟菲斯"
+        country: "United States"
+        coords: [-90.0490, 35.1495]
+        zoom: 9
+        note: >
+          A Mississippi River city of blues and soul: Beale Street, Sun
+          Studio, Graceland and the National Civil Rights Museum.
+        photos: []
+
+  - id: borneo
+    title: "North Borneo"
+    title_zh: "亚庇与文莱"
+    region: "Sabah, Malaysia · Brunei"
+    date: "2026-07"
+    when: "Jul 2026"
+    summary: >
+      The north coast of Borneo: Kota Kinabalu in Sabah, and the Sultanate of
+      Brunei a short hop down the coast.
+    places:
+      - id: kota-kinabalu
+        name: "Kota Kinabalu"
+        name_zh: "亚庇"
+        country: "Malaysia"
+        coords: [116.0728, 5.9780]
+        zoom: 9
+        note: >
+          Capital of Sabah, facing the South China Sea. The islands of Tunku
+          Abdul Rahman Park lie just offshore, and this is where I went
+          snorkelling.
+        photos: []
+
+      - id: brunei
+        name: "Bandar Seri Begawan"
+        name_zh: "文莱 · 斯里巴加湾"
+        country: "Brunei"
+        coords: [114.9417, 4.8895]
+        zoom: 10
+        note: >
+          Brunei's capital: the gold-domed Sultan Omar Ali Saifuddien Mosque
+          and Kampong Ayer, the village built on stilts over the Brunei River.
+        photos: []
+
+  - id: xinjiang
+    title: "Xinjiang"
+    title_zh: "新疆"
+    region: "Ili Valley · Kashgar"
+    date: "2026-06"
+    when: "Jun 2026"
+    summary: >
+      From the lakes and summer pastures of the Tian Shan to Kashgar, at the
+      western end of China and the old Silk Road.
+    places:
+      - id: sayram-lake
+        name: "Sayram Lake"
+        name_zh: "赛里木湖"
+        country: "China"
+        coords: [81.1806, 44.6082]
+        zoom: 9
+        note: >
+          An alpine lake about 2,070 m up in the Tian Shan, known as "the last
+          tear of the Atlantic": the farthest inland the Atlantic's moist air
+          reaches.
+        photos: []
+
+      - id: kalajun
+        name: "Kalajun Grassland"
+        name_zh: "喀拉峻草原"
+        country: "China"
+        coords: [82.0400, 43.0600]
+        zoom: 9
+        note: >
+          High summer pastures in Tekes County, in the Ili Valley; part of the
+          Xinjiang Tianshan World Heritage Site.
+        photos: []
+
+      - id: kashgar
+        name: "Kashgar"
+        name_zh: "喀什"
+        country: "China"
+        coords: [75.9898, 39.4704]
+        zoom: 10
+        note: >
+          An oasis city at China's far western edge and an old Silk Road
+          crossroads: the Old City, the Id Kah Mosque and the bazaars.
+        photos: []
+
+  - id: egypt
+    title: "Egypt"
+    title_zh: "埃及"
+    region: "Cairo · Hurghada · Luxor · Aswan"
+    date: "2026-01"
+    when: "Jan 2026"
+    summary: >
+      From the pyramids of Giza to the temples of Upper Egypt, with the Red
+      Sea coast in between.
+    places:
+      - id: cairo
+        name: "Cairo"
+        name_zh: "开罗"
+        country: "Egypt"
+        coords: [31.2357, 30.0444]
+        zoom: 9
+        note: >
+          Egypt's capital on the Nile, with the pyramids of Giza and the Sphinx
+          on its western edge.
+        photos: []
+
+      - id: hurghada
+        name: "Hurghada"
+        name_zh: "赫尔格达"
+        country: "Egypt"
+        coords: [33.8116, 27.2579]
+        zoom: 9
+        note: >
+          A resort town on the Red Sea coast. Its coral reefs are where I went
+          snorkelling in Egypt.
+        photos: []
+
+      - id: luxor
+        name: "Luxor"
+        name_zh: "卢克索"
+        country: "Egypt"
+        coords: [32.6396, 25.6872]
+        zoom: 10
+        note: >
+          Ancient Thebes: Karnak and Luxor Temple on the east bank of the
+          Nile, the Valley of the Kings on the west.
+        photos: []
+
+      - id: aswan
+        name: "Aswan"
+        name_zh: "阿斯旺"
+        country: "Egypt"
+        coords: [32.8998, 24.0889]
+        zoom: 10
+        note: >
+          The southern end of the Nile Valley: granite islands in the river,
+          Philae Temple, and the road south to Abu Simbel.
+        photos: []
+
+  - id: upstate-ny
+    title: "Western New York"
+    title_zh: "纽约州西部"
+    region: "Rochester · Buffalo"
+    date: "2025-12"
+    when: "Dec 2025"
+    summary: >
+      Winter on the Great Lakes, between Lake Ontario and Lake Erie.
+    places:
+      - id: rochester
+        name: "Rochester"
+        name_zh: "罗切斯特"
+        country: "United States"
+        coords: [-77.6088, 43.1566]
+        zoom: 9
+        note: >
+          On the south shore of Lake Ontario, where the Genesee River drops
+          through downtown; Kodak's hometown.
+        photos: []
+
+      - id: buffalo
+        name: "Buffalo"
+        name_zh: "水牛城"
+        country: "United States"
+        coords: [-78.8784, 42.8864]
+        zoom: 9
+        note: >
+          New York State's second-largest city, on Lake Erie and about 30 km
+          from Niagara Falls.
+        photos: []
+
+  - id: south-mountains
+    title: "Hengshan & Wuyishan"
+    title_zh: "衡山与武夷山"
+    region: "Hunan · Fujian"
+    date: "2025-06"
+    when: "Jun 2025"
+    summary: >
+      Two mountains of southern China: the Southern Great Mountain in Hunan,
+      and the red cliffs and tea hills of Wuyi in Fujian.
+    places:
+      - id: hengshan
+        name: "Mount Heng"
+        name_zh: "衡山"
+        country: "China"
+        coords: [112.6897, 27.2972]
+        zoom: 11
+        note: >
+          Nanyue, the southern of China's Five Great Mountains. Zhurong Peak
+          rises to about 1,300 m above the Xiang River plain.
+        photos: []
+
+      - id: wuyishan
+        name: "Mount Wuyi"
+        name_zh: "武夷山"
+        country: "China"
+        coords: [117.9461, 27.6601]
+        zoom: 11
+        note: >
+          Red Danxia cliffs above the Nine-Bend Stream, bamboo rafts, and the
+          rock-grown oolong teas such as Da Hong Pao; a World Heritage site
+          since 1999.
+        photos: []
+
+  - id: ningbo
+    title: "Ningbo"
+    title_zh: "宁波"
+    region: "Zhejiang"
+    date: "2025-02"
+    when: "Feb 2025"
+    summary: >
+      A port city on the coast of Zhejiang.
+    places:
+      - id: ningbo
+        name: "Ningbo"
+        name_zh: "宁波"
+        country: "China"
+        coords: [121.5440, 29.8683]
+        zoom: 10
+        note: >
+          One of the world's busiest ports, and home of the Tianyi Pavilion,
+          a Ming-dynasty library and the oldest surviving private library in
+          China.
+        photos: []
+
+  - id: jiangxi
+    title: "Mountains of Jiangxi"
+    title_zh: "龙虎山与庐山"
+    region: "Longhushan · Lushan"
+    date: "2021-07"
+    when: "Jul 2021"
+    summary: >
+      Two mountains in Jiangxi: the red peaks of Longhushan and the misty
+      ridges of Lushan above the Yangtze.
+    places:
+      - id: longhushan
+        name: "Longhushan"
+        name_zh: "龙虎山"
+        country: "China"
+        coords: [116.9912, 28.0678]
+        zoom: 11
+        note: >
+          "Dragon and Tiger Mountain": red Danxia peaks along the Luxi River,
+          and the ancestral home of Zhengyi Taoism.
+        photos: []
+
+      - id: lushan
+        name: "Lushan"
+        name_zh: "庐山"
+        country: "China"
+        coords: [115.9766, 29.5716]
+        zoom: 11
+        note: >
+          Mist, waterfalls and old summer villas at Guling. The mountain Li Bai
+          and Su Shi wrote about, and a World Heritage cultural landscape.
+        photos: []
+
+  - id: wuzhen
+    title: "Wuzhen"
+    title_zh: "乌镇"
+    region: "Zhejiang"
+    date: "2020"
+    when: "2020"
+    summary: >
+      A canal town in northern Zhejiang.
+    places:
+      - id: wuzhen
+        name: "Wuzhen"
+        name_zh: "乌镇"
+        country: "China"
+        coords: [120.4819, 30.7464]
+        zoom: 12
+        note: >
+          A water town of stone bridges and wooden houses built over the
+          canals, and the host of the World Internet Conference.
+        photos: []
+
+  - id: lower-yangtze
+    title: "Lakes & Hills of the Lower Yangtze"
+    title_zh: "江苏 · 浙江 · 安徽"
+    region: "Jiangsu · Zhejiang · Anhui"
+    date: "2019-04"
+    when: "Apr 2019"
+    summary: >
+      A spring journey through three provinces: two great lakes, the Grand
+      Canal cities, Thousand Island Lake, and the villages and peaks of old
+      Huizhou.
+    places:
+      - id: hongze-lake
+        name: "Hongze Lake"
+        name_zh: "洪泽湖"
+        country: "China"
+        coords: [118.7575, 33.3511]
+        zoom: 9
+        note: >
+          One of China's five great freshwater lakes, on the lower Huai River
+          in Jiangsu.
+        photos: []
+
+      - id: huaian
+        name: "Huai'an"
+        name_zh: "淮安"
+        country: "China"
+        coords: [119.0153, 33.6104]
+        zoom: 10
+        note: >
+          A Grand Canal city in northern Jiangsu, and the hometown of Zhou
+          Enlai.
+        photos: []
+
+      - id: yangzhou
+        name: "Yangzhou"
+        name_zh: "扬州"
+        country: "China"
+        coords: [119.4129, 32.3942]
+        zoom: 10
+        note: >
+          Slender West Lake and the Grand Canal. "In the third month, amid
+          mist and flowers, down to Yangzhou," wrote Li Bai, and April is that
+          season.
+        photos: []
+
+      - id: taihu
+        name: "Lake Tai, Wuxi"
+        name_zh: "无锡 · 太湖"
+        country: "China"
+        coords: [120.2019, 31.5246]
+        zoom: 10
+        note: >
+          China's third-largest freshwater lake. The Yuantouzhu headland on
+          the Wuxi shore is known for its spring cherry blossom.
+        photos: []
+
+      - id: qiandao-lake
+        name: "Thousand Island Lake"
+        name_zh: "千岛湖"
+        country: "China"
+        coords: [119.0699, 29.5693]
+        zoom: 10
+        note: >
+          A reservoir in western Zhejiang with more than a thousand islands,
+          formed when the Xin'an River was dammed in 1959.
+        photos: []
+
+      - id: shexian
+        name: "Shexian, Huizhou"
+        name_zh: "徽州 · 歙县"
+        country: "China"
+        coords: [118.4101, 29.8635]
+        zoom: 11
+        note: >
+          The old seat of Huizhou: white walls, horse-head gables, stone
+          memorial archways, and the home of She inkstones.
+        photos: []
+
+      - id: huangshan
+        name: "Huangshan"
+        name_zh: "黄山"
+        country: "China"
+        coords: [118.1601, 30.1383]
+        zoom: 11
+        note: >
+          Granite peaks, wind-bent pines and seas of cloud; the Yellow
+          Mountains of southern Anhui, a World Heritage site.
+        photos: []
+
+      - id: wuhu
+        name: "Wuhu"
+        name_zh: "芜湖"
+        country: "China"
+        coords: [118.4331, 31.3526]
+        zoom: 10
+        note: >
+          A Yangtze River port city in southern Anhui.
+        photos: []
+
+  - id: early
+    title: "Mount Tai, Shanghai & Nanjing"
+    title_zh: "泰山 · 上海 · 南京"
+    region: "Shandong · Shanghai · Jiangsu"
+    date: "2017"
+    when: "2016 – 2018"
+    summary: >
+      Earlier trips: the eastern sacred mountain, and the two great cities of
+      the Yangtze delta.
+    places:
+      - id: taishan
+        name: "Mount Tai"
+        name_zh: "泰山"
+        country: "China"
+        coords: [117.1032, 36.2570]
+        zoom: 11
+        note: >
+          The foremost of the Five Great Mountains, where emperors performed
+          the Feng and Shan rites; thousands of stone steps climb to the Jade
+          Emperor Peak.
+        photos: []
+
+      - id: shanghai
+        name: "Shanghai"
+        name_zh: "上海"
+        country: "China"
+        coords: [121.4737, 31.2304]
+        zoom: 10
+        note: >
+          The Bund on one bank of the Huangpu, the Lujiazui skyline on the
+          other.
+        photos: []
+
+      - id: nanjing
+        name: "Nanjing"
+        name_zh: "南京"
+        country: "China"
+        coords: [118.7969, 32.0603]
+        zoom: 10
+        note: >
+          A capital of six dynasties: the Ming city wall, Purple Mountain and
+          the Sun Yat-sen Mausoleum.
+        photos: []
+
+  - id: beijing
+    kind: hometown
+    title: "Beijing"
+    title_zh: "北京"
+    region: "Hometown"
+    date: "2003"
+    when: "Hometown"
+    summary: >
+      Where it all started.
+    places:
+      - id: beijing
+        name: "Beijing"
+        name_zh: "北京"
+        country: "China"
+        coords: [116.4074, 39.9042]
+        zoom: 9
+        badge: "Hometown"
+        note: >
+          Where I grew up: Shijia Primary School, Beijing No. 166 High School,
+          and four years at the Central University of Finance and Economics.
+        photos: []

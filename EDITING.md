@@ -18,7 +18,8 @@ Markdown 页面 —— 不用碰 HTML 或 CSS。
 | 首页大图上的标题和副标题 | `index.md` 最上面的 front matter |
 | Experience 经历 | `experiences.md` |
 | Academic 学术服务 | `academic.md` |
-| Hobbies | `hobbies.md` |
+| Hobbies（Beyond the Desk） | `hobbies.md` |
+| **Touring 旅行地图（地球 + 游记）** | `_data/travel.yml`，照片放 `images/travel/` |
 | 中文页 | `cn.md` |
 | 姓名、邮箱、社交链接、导航栏 | `_config.yml` |
 
@@ -183,6 +184,51 @@ PDF 放进 `file/papers/`，slides 放进 `file/slides/`，然后 `url` 直接�
 图例在 `publications.md` 顶部那一行，改了符号记得同步改图例。
 第一个 link 会挂在论文标题上，所以把最想让人点的那个放第一位
 （通常是 Paper，没有 Paper 就放 Code）。
+
+---
+
+## 3.5 Touring 旅行地图
+
+Beyond the Desk 页面里那个可以拖动、缩放的地球，以及下面按时间排的游记列表，
+**全部由 `_data/travel.yml` 生成**。文件开头有完整的字段说明，常用操作：
+
+**加一次旅行**：在 `trips:` 下面照着已有的格式加一块，`date` 决定排序（`"2027-03"` 这种，一定加引号），
+`when` 是页面上显示的文字。列表自动按时间从新到旧排，统计数字（地点数、国家数、年份跨度）也自动算。
+
+**加一个地点**：在那次旅行的 `places:` 下加一块。坐标是 **`[经度, 纬度]`**（经度在前！），
+可以在 Google 地图上右键地点复制坐标 —— 它给的是"纬度, 经度"，要**倒过来**填。
+
+```yaml
+      - id: kyoto                 # 唯一，只用英文小写和连字符
+        name: "Kyoto"
+        name_zh: "京都"
+        country: "Japan"          # 同一个国家写法保持一致，否则会被算成两个国家
+        coords: [135.7681, 35.0116]
+        zoom: 11                  # 点 "Closer look" 时放大到多少，城市 9–11，景区 11–12
+        note: >
+          你自己的游记，几句话就好。
+        photos:
+          - src: /images/travel/kyoto/fushimi.jpg
+            caption: "Fushimi Inari, early morning"
+```
+
+**加照片**：放进 `images/travel/<地点id>/`，再在 `photos:` 里写路径。第一张是卡片顶部大图（4:3 裁切），
+其余变成缩略图，点开是全屏浏览（左右键翻页）。建议长边 1600–2000px，单张 500 KB 以内。
+有照片的地点，游记列表里会多一个小相机图标。
+
+**现在的 `note` 都是对地点本身的简短介绍**，当占位用的，随时换成你自己的话。
+
+**其他**
+
+- 每个地点都有分享链接：`/hobbies/#touring/cairo`，打开就直接飞到那里并弹出卡片。
+  正文里也能这样链：`<a href="#touring/hurghada">Hurghada</a>`（Snorkeling 那段就是这么写的）
+- `kind: base` = 现在住的地方（固定排第一，加 `current: true` 的地点有脉冲圆点）；
+  `kind: hometown` = 家乡（深色圆点，排最后）
+- 圆点颜色按年份从灰蓝渐变到亮蓝，越近越亮；放大到一定程度前，挨得近的地点会合成带数字的圆圈
+- 底图是 [OpenFreeMap](https://openfreemap.org)（OpenStreetMap 数据，免费、无需密钥）；
+  地图库 MapLibre GL 已经下载到 `assets/vendor/`，不依赖外部 CDN。底图服务器万一连不上，
+  地球仍会用 `assets/data/land-110m.geojson` 画出陆地轮廓和所有地点
+- 样式在 `assets/css/theme.css` 第 15 节，逻辑在 `assets/js/travel-globe.js`，平时都不用动
 
 ---
 
