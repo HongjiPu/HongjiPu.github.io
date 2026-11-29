@@ -354,15 +354,27 @@ trips:
         photos: []
 
   - id: jiangxi
-    title: "Mountains of Jiangxi"
-    title_zh: "龙虎山与庐山"
-    region: "Longhushan · Lushan"
+    title: "Jiangxi"
+    title_zh: "南昌 · 龙虎山 · 庐山"
+    region: "Nanchang · Longhushan · Lushan"
     date: "2021-07"
     when: "Jul 2021"
     summary: >
-      Two mountains in Jiangxi: the red peaks of Longhushan and the misty
-      ridges of Lushan above the Yangtze.
+      The provincial capital on the Gan River, and two mountains: the red
+      peaks of Longhushan and the misty ridges of Lushan above the Yangtze.
     places:
+      - id: nanchang
+        name: "Nanchang"
+        name_zh: "南昌"
+        country: "China"
+        coords: [115.8900, 28.6800]
+        zoom: 11
+        note: >
+          Jiangxi's capital on the Gan River: the Pavilion of Prince Teng,
+          celebrated in Wang Bo's preface, and the city where the Nanchang
+          Uprising of 1927 began.
+        photos: []
+
       - id: longhushan
         name: "Longhushan"
         name_zh: "龙虎山"
@@ -383,6 +395,27 @@ trips:
         note: >
           Mist, waterfalls and old summer villas at Guling. The mountain Li Bai
           and Su Shi wrote about, and a World Heritage cultural landscape.
+        photos: []
+
+  - id: beidaihe
+    title: "Beidaihe"
+    title_zh: "北戴河"
+    region: "Qinhuangdao, Hebei"
+    date: "2021"
+    when: "2021"
+    summary: >
+      A seaside town on the Bohai Sea.
+    places:
+      - id: beidaihe
+        name: "Beidaihe"
+        name_zh: "北戴河"
+        country: "China"
+        coords: [119.4840, 39.8350]
+        zoom: 11
+        note: >
+          A seaside resort on the Bohai Sea in Hebei, a couple of hours from
+          Beijing by train; Pigeon's Nest Park is the classic spot for sunrise
+          over the water.
         photos: []
 
   - id: wuzhen
@@ -546,6 +579,70 @@ trips:
         note: >
           A capital of six dynasties: the Ming city wall, Purple Mountain and
           the Sun Yat-sen Mausoleum.
+        photos: []
+
+  - id: taiwan
+    title: "Taiwan"
+    title_zh: "台湾"
+    region: "Taipei · Kaohsiung · Tainan"
+    date: "2015"
+    when: "2015"
+    summary: >
+      From Taipei in the north to Kaohsiung and Tainan in the south: temples,
+      harbours and night markets.
+    places:
+      - id: taipei
+        name: "Taipei"
+        name_zh: "台北"
+        country: "China"
+        coords: [121.5654, 25.0330]
+        zoom: 11
+        note: >
+          Taipei 101, the National Palace Museum, and night markets such as
+          Shilin and Raohe.
+        photos: []
+
+      - id: kaohsiung
+        name: "Kaohsiung"
+        name_zh: "高雄"
+        country: "China"
+        coords: [120.3014, 22.6273]
+        zoom: 11
+        note: >
+          The harbour city of the south: the Love River, the Pier-2 art
+          district, and the Dragon and Tiger Pagodas on Lotus Pond.
+        photos: []
+
+      - id: tainan
+        name: "Tainan"
+        name_zh: "台南"
+        country: "China"
+        coords: [120.2270, 22.9997]
+        zoom: 12
+        note: >
+          The island's oldest city: Chihkan Tower, Anping Old Fort, temples on
+          every other corner, and its famous street food.
+        photos: []
+
+  - id: hong-kong
+    title: "Hong Kong"
+    title_zh: "香港"
+    region: "Hong Kong SAR"
+    date: "2008"
+    when: "2008"
+    summary: >
+      Victoria Harbour, the Peak and the Star Ferry.
+    places:
+      - id: hong-kong
+        name: "Hong Kong"
+        name_zh: "香港"
+        country: "China"
+        coords: [114.1722, 22.2939]
+        zoom: 11
+        note: >
+          Victoria Harbour between Kowloon and Hong Kong Island, the tram up
+          to the Peak, and the Star Ferry; in 2008 the city also hosted the
+          equestrian events of the Beijing Olympics.
         photos: []
 
   - id: beijing
