@@ -11,7 +11,7 @@ permalink: /hobbies/
 <div style="text-align: justify;">
 
 <p style="text-indent: 0em; margin-bottom: 10px; margin-top: 0;">
-    <img src="/images/hobbies/tuba.jpg" alt="Tuba" class="floatpic" />
+    <img src="/images/hobbies/tuba.jpg" alt="Tuba" class="floatpic" width="904" height="1182" />
     My passion for performance has spanned the past 11 years. As an amateur tuba player, I have represented my alma maters—Central University of Finance and Economics, Beijing No. 166 High School, and Shijia Primary School—in numerous national competitions, winning multiple gold awards.
 </p>
 
@@ -26,7 +26,7 @@ permalink: /hobbies/
 <div style="text-align: justify;">
 
 <p style="text-indent: 0em; margin-bottom: 10px; margin-top: 0;">
-    <img src="/images/hobbies/act.jpg" alt="Acting" class="floatpic" />
+    <img src="/images/hobbies/act.jpg" alt="Acting" class="floatpic" width="1392" height="1031" />
     I had some acting experience in my early years, and I was fortunate enough to act alongside Yao Chen (姚晨) and Liu Ye (刘烨). Of course, I mostly played minor roles, such as the chubby little guy eating hamburgers in "Color Me Love" (爱出色).
 </p>
 
@@ -37,7 +37,7 @@ permalink: /hobbies/
 <div style="text-align: justify;">
 
 <p style="text-indent: 0em; margin-bottom: 10px; margin-top: 0;">
-    <img src="/images/hobbies/snorkeling.jpg" alt="Snorkeling" class="floatpic" />
+    <img src="/images/hobbies/snorkeling.jpg" alt="Snorkeling" class="floatpic" width="1200" height="900" />
     I have snorkelled off <a href="#touring/kota-kinabalu">Kota Kinabalu</a> in Malaysia and <a href="#touring/hurghada">Hurghada</a> on Egypt's Red Sea coast, and I hope to reach a good many more diving destinations in the years ahead.
 </p>
 

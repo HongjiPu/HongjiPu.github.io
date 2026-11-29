@@ -403,6 +403,9 @@ bundle install
 - `"$CONDA_PREFIX/bin/gem" install bundler`：VS Code 内置终端里 conda 环境的路径可能排在 `/usr/bin` 后面，
   这时 `bundle` 会用到 macOS 自带的 Ruby 2.6 版本而报错；装一份到 `share/rubygems/bin`（它总在最前面）就稳了
 
+- `_config.yml` 里的 `force_polling: true`：同样因为路径里有中文，macOS 的文件监听收不到改动事件，
+  不开轮询的话 `jekyll serve` 不会自动重新构建，改了文件刷新页面也看不到变化
+
 自检：`conda activate jekyll` 之后 `which bundle` 应该显示 `/opt/anaconda3/envs/jekyll/share/rubygems/bin/bundle`。
 
 **上线**：本地看没问题就 `git push`，GitHub 会自动重新构建网站，一两分钟后生效

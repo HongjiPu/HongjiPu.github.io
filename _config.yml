@@ -80,6 +80,9 @@ links:
 timezone: America/Chicago          # IANA time-zone ID (China/Beijing is invalid)
 future: true                     # Render posts dated in the future
 highlighter: rouge               # Code highlighter; Rouge is default in MM
+# 本地 `jekyll serve` 用轮询检查文件改动。仓库路径里有中文（个人主页），macOS 的文件监听
+# 对这种路径收不到任何事件，不开这个就不会自动重新构建。GitHub 线上构建不读这一项。
+force_polling: true
 # markdown: kramdown             # Jekyll default; uncomment to force
 # pygments: true                 # Legacy option (Rouge supersedes this)
 

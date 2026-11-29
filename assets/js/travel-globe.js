@@ -260,7 +260,10 @@
   // set, so fitBounds and flyTo stay independent of each other.)
   function cardSpace() {
     if (cardEl.hidden) return { right: 0, bottom: 0 };
-    if (stage.clientWidth > 640) return { right: cardEl.offsetWidth + 14, bottom: 0 };
+    // Read where the CSS actually put the card (beside the map or along the bottom),
+    // so this can never disagree with the stylesheet's breakpoint.
+    var side = cardEl.offsetTop < stage.clientHeight / 3 && cardEl.offsetWidth < stage.clientWidth * 0.75;
+    if (side) return { right: cardEl.offsetWidth + 14, bottom: 0 };
     return { right: 0, bottom: Math.min(cardEl.offsetHeight + 30, stage.clientHeight * 0.66) };
   }
   function cardOffset() { var c = cardSpace(); return [-c.right / 2, -c.bottom / 2]; }
@@ -396,11 +399,17 @@
     if (e.key === 'Escape' && !cardEl.hidden && root.contains(document.activeElement)) closeCard();
   });
 
+  // Bring the globe into view below the fixed site nav: centred in the space that
+  // is left, or top-aligned under the nav when it is taller than that space.
   function scrollToPanel() {
-    var r = panel.getBoundingClientRect();
-    if (r.top < 70 || r.bottom > window.innerHeight) {
-      panel.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
-    }
+    var nav = document.querySelector('.site-nav');
+    var top = nav ? Math.max(0, nav.getBoundingClientRect().bottom) : 0;
+    var r = panel.getBoundingClientRect(), room = window.innerHeight - top;
+    if (r.top >= top && r.bottom <= window.innerHeight) return;
+    window.scrollTo({
+      top: window.pageYOffset + r.top - top - Math.max(12, (room - r.height) / 2),
+      behavior: reduceMotion ? 'auto' : 'smooth'
+    });
   }
 
   /* Deep links: /hobbies/#touring/cairo opens Cairo */
@@ -416,6 +425,16 @@
   window.addEventListener('hashchange', function () {
     var p = placeFromHash();
     if (p) { scrollToPanel(); openPlace(p); }
+  });
+  // In-text links such as <a href="#touring/hurghada">. Handled on click as well,
+  // because clicking the link whose hash is already in the URL fires no hashchange.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#touring/"]');
+    var p = a && byId[a.getAttribute('href').slice(9)];
+    if (!p) return;
+    e.preventDefault();
+    scrollToPanel();
+    openPlace(p);
   });
 
   /* Full screen (where the browser allows it for an element) */
@@ -834,5 +853,10 @@
   if (first) {
     setTimeout(scrollToPanel, 60);
     openPlace(first);
+    // Photos above the globe can still be arriving and push it down; line it up
+    // again once the page has loaded, unless the visitor has started scrolling.
+    var moved = false, mark = function () { moved = true; };
+    ['wheel', 'touchmove', 'keydown'].forEach(function (ev) { window.addEventListener(ev, mark, { passive: true, once: true }); });
+    window.addEventListener('load', function () { if (!moved && placeFromHash() === first) scrollToPanel(); });
   }
 })();
