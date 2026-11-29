@@ -367,11 +367,46 @@ links:                     # 顶部导航栏，顺序即显示顺序
 
 ## 8. 本地预览
 
+这台 Mac 自带的 Ruby 是 2.6（太老，装不了 Jekyll），所以本地预览用一个单独的 conda 环境 `jekyll`
+（Ruby 3.3 + `github-pages`，和 GitHub 线上构建同一套版本）。
+
+**每次预览：**
+
 ```bash
+conda activate jekyll
+cd ~/Documents/GitHub/个人主页/HongjiPu.github.io
 bundle exec jekyll serve
 ```
 
-然后打开 http://localhost:4000 。直接 push 到 GitHub 也会自动构建。
+然后打开 http://localhost:4000 ，改文件会自动重新构建（改 `_config.yml` 除外，要停掉重开）。
+按 `Ctrl+C` 停止。构建出来的 `_site/` 已经在 `.gitignore` 里，不会被提交。
+
+**只想检查能不能构建**（不开服务器）：`bundle exec jekyll build`，最后显示 `done in … seconds` 就是成功。
+
+**换了电脑 / 环境被删了，重新装一次：**
+
+```bash
+conda create -n jekyll -c conda-forge ruby=3.3 c-compiler cxx-compiler make pkg-config libffi
+conda env config vars set -n jekyll GEM_HOME=/opt/anaconda3/envs/jekyll/share/rubygems GEM_PATH=/opt/anaconda3/envs/jekyll/share/rubygems RUBYOPT=-Eutf-8
+conda activate jekyll
+"$CONDA_PREFIX/bin/gem" install bundler
+cd ~/Documents/GitHub/个人主页/HongjiPu.github.io
+bundle install
+```
+
+这几处看着多余，其实都踩过坑：
+
+- `GEM_HOME` / `GEM_PATH`：conda 的 Ruby 只让 `gem` 命令装到 `share/rubygems`，`bundle` 和 `jekyll` 默认不去那里找，
+  不设会报 `Could not find gem 'github-pages' in locally installed gems`
+- `RUBYOPT=-Eutf-8`：仓库路径里有中文（`个人主页`），终端没设 UTF-8 时构建会报
+  `incompatible encoding regexp match (ASCII-8BIT regexp with UTF-8 string)`
+- `"$CONDA_PREFIX/bin/gem" install bundler`：VS Code 内置终端里 conda 环境的路径可能排在 `/usr/bin` 后面，
+  这时 `bundle` 会用到 macOS 自带的 Ruby 2.6 版本而报错；装一份到 `share/rubygems/bin`（它总在最前面）就稳了
+
+自检：`conda activate jekyll` 之后 `which bundle` 应该显示 `/opt/anaconda3/envs/jekyll/share/rubygems/bin/bundle`。
+
+**上线**：本地看没问题就 `git push`，GitHub 会自动重新构建网站，一两分钟后生效
+（仓库 Settings → Pages 里能看到构建状态）。
 
 ---
 

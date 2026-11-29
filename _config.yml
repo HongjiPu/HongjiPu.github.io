@@ -128,6 +128,9 @@ exclude:                         # Folders/files ignored during build
   #   EDITING.md 编辑指南，里面的 Liquid 示例会被当成真模板解析
   - "backup"
   - "EDITING.md"
+  #   Gemfile    本地预览用（见 EDITING.md 第 8 节）。这里写了 exclude 就会覆盖 Jekyll 的默认排除，所以要手动列上
+  - "Gemfile"
+  - "Gemfile.lock"
   #   file/code/  公开的研究代码，只在 GitHub 仓库里浏览，不进站点构建
   - "file/code"
   #   images/travel/README.md  照片文件夹里的说明，只给自己看
