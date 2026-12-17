@@ -1,0 +1,31 @@
+# ============================================================
+#  Academic Service & Awards / 学术服务与获奖
+#  首页 Publications 下面那一栏，/academic/ 页和中文页也读这里。
+#  一行一条，按重要程度排，最重要的放最上面。
+#
+#  service   学术服务（审稿、程序委员会、导师……）
+#  awards    获奖。留空 [] 时整块不显示；有内容后首页栏目标题
+#            自动从 "Academic Service" 变成 "Service & Awards"，
+#            中文页标题变成「学术服务与获奖」。/academic/ 页的标题
+#            写在 academic.md 里，要手动改。
+#
+#  每条字段 —
+#    role   必填，身份，如 Reviewer / Program Committee Member / Mentor，
+#           获奖就写奖项名
+#    venue  必填，会议或项目，一句话说清楚即可
+#    url    可选，给 venue 挂链接（外链自动开新标签页）
+#
+#  加一条：复制一块，改内容即可。
+# ============================================================
+
+service:
+  - role: "Program Committee Member"
+    venue: "ICAPS 2027, Special Track on Planning Under a Different Name"
+
+  - role: "Reviewer"
+    venue: "Agentic Labs Workshop at AAAI 2027"
+
+  - role: "Mentor"
+    venue: "NAACL 2027 Student Research Workshop, Pre-Submission Mentorship Program"
+
+awards: []

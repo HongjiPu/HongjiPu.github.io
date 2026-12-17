@@ -50,6 +50,12 @@ lang: zh-CN
 
 ---
 
+## 学术服务{% if site.data.service.awards.size > 0 %}与获奖{% endif %}
+
+{% include service.html hide_title="yes" %}
+
+---
+
 ## 教育背景
 
 * **伊利诺伊大学厄巴纳-香槟分校（UIUC）** — 金融工程硕士（MSFE），2025.08 – 2026.12，GPA 3.54/4.00

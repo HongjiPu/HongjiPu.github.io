@@ -1252,6 +1252,56 @@ img.floatpic {
 .news__item strong, .news__list b { color: var(--ink); }
 
 /* --------------------------------------------------------------------------
+   8b. Academic Service & Awards — one line per role, under Publications
+   -------------------------------------------------------------------------- */
+.service__title {
+  font-family: var(--serif);
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  color: var(--ink);
+  margin: 0 0 26px;
+  padding-bottom: 12px;
+  border-bottom: 3px solid var(--blue);
+  display: inline-block;
+}
+.service__group {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: .78rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 28px 0 10px;
+}
+.service__title + .service__group { margin-top: 0; }
+.service__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--hair);
+}
+.service__item {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 24px;
+  margin: 0;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--hair);
+  font-size: .97rem;
+  line-height: 1.6;
+}
+/* 放进 .article-wrap（/academic/ 页）时，压掉正文列表的方块项目符号和缩进 */
+.service .service__item { padding-left: 0; }
+.service .service__item::before { content: none; }
+/* 紧跟在正文 h2 下面时（中文页），h2 自带下划线，列表就不再画上边线 */
+.article-wrap h2 + .service > .service__list:first-child { border-top: 0; }
+.service__role { font-weight: 700; color: var(--ink); }
+.service__venue { color: var(--body); }
+.service__venue a { font-weight: 600; }
+@media (max-width: 560px) {
+  .service__item { grid-template-columns: 1fr; gap: 2px; }
+}
+
+/* --------------------------------------------------------------------------
    9. Publications
    -------------------------------------------------------------------------- */
 .pubs { }
@@ -1617,6 +1667,8 @@ details[open] .entry__hint { opacity: .35; }
   .hero { min-height: auto; }
   body { font-size: 11pt; }
   .news__list { max-height: none; overflow: visible; }
+  /* 没滚动到的区块还停在淡入前的透明状态，打印时强制显示 */
+  .reveal { opacity: 1 !important; transform: none !important; }
 }
 
 /* --------------------------------------------------------------------------

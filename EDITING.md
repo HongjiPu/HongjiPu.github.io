@@ -13,11 +13,12 @@ Markdown 页面 —— 不用碰 HTML 或 CSS。
 | **首页大图上方的滚动卡片** | `_data/featured.yml` |
 | **News 消息栏** | `_data/news.yml` |
 | **Publications 出版物栏** | `_data/publications.yml` |
+| **Academic Service 学术服务 / 获奖栏** | `_data/service.yml` |
 | **Research 两个板块 / 模块 / 项目** | `_data/research.yml` |
 | 首页 About / Education / Research Interests（三个 topic） | `index.md` |
 | 首页大图上的标题和副标题 | `index.md` 最上面的 front matter |
 | Experience 经历 | `experiences.md` |
-| Academic 学术服务 | `academic.md` |
+| Academic 学术服务页（内容读 `_data/service.yml`） | `academic.md` |
 | Hobbies（Beyond the Desk） | `hobbies.md` |
 | **Touring 旅行地图（地球 + 游记）** | `_data/travel.yml`，照片放 `images/travel/` |
 | 中文页 | `cn.md` |
@@ -184,6 +185,30 @@ PDF 放进 `file/papers/`，slides 放进 `file/slides/`，然后 `url` 直接�
 图例在 `publications.md` 顶部那一行，改了符号记得同步改图例。
 第一个 link 会挂在论文标题上，所以把最想让人点的那个放第一位
 （通常是 Paper，没有 Paper 就放 Code）。
+
+---
+
+## 3.2 Academic Service 学术服务 / 获奖栏
+
+`_data/service.yml`。首页 Publications 下面那一栏，一行一条：左边身份，右边会议或项目。
+
+```yaml
+service:
+  - role: "Reviewer"
+    venue: "Agentic Labs Workshop at AAAI 2027"
+    url: "https://..."          # 可选，给 venue 挂链接
+
+awards:                          # 留空 [] 就不显示
+  - role: "奖项名"
+    venue: "颁奖方 / 年份，一句话"
+```
+
+- 按重要程度排，最重要的放最上面
+- `awards` 有内容后，首页栏目标题自动从 **Academic Service** 变成 **Service & Awards**，
+  列表分成 Service / Awards 两组；中文页的标题也会自动从「学术服务」变成「学术服务与获奖」
+- 同一份数据还用在 `/academic/` 页和中文页（`cn.md` 的「学术服务」），改一处三处都变
+- `/academic/` 页的标题和副标题写在 `academic.md` 顶部，**不会**自动变——加了奖项后记得手动改
+  （比如副标题补上 awards）。这个页面目前不在导航栏里，只能直接访问网址
 
 ---
 

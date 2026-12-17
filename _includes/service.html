@@ -1,0 +1,25 @@
+<!-- Academic Service & Awards — content lives in _data/service.yml -->
+{% assign svc = site.data.service %}
+{% assign award_count = svc.awards | size %}
+<section class="service reveal" id="service">
+  {% if include.hide_title != "yes" %}
+  <h2 class="service__title">{% if award_count > 0 %}Service &amp; Awards{% else %}Academic Service{% endif %}</h2>
+  {% endif %}
+
+  {% assign groups = "service,awards" | split: "," %}
+  {% for g in groups %}
+    {% assign rows = svc[g] %}
+    {% assign row_count = rows | size %}
+    {% if row_count > 0 %}
+    {% if award_count > 0 %}<h3 class="service__group">{% if g == "awards" %}Awards{% else %}Service{% endif %}</h3>{% endif %}
+    <ul class="service__list">
+      {% for item in rows %}
+      <li class="service__item">
+        <span class="service__role">{{ item.role }}</span>
+        <span class="service__venue">{% if item.url %}<a href="{{ item.url }}"{% if item.url contains '://' %} target="_blank" rel="noopener"{% endif %}>{{ item.venue }}</a>{% else %}{{ item.venue }}{% endif %}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  {% endfor %}
+</section>
