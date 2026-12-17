@@ -11,6 +11,15 @@
 #  加新消息：复制一整块，改内容，放到最上面。
 # ============================================================
 
+- date: "2026.12"
+  icon: "🎉"
+  text: >
+    <a href="https://arxiv.org/abs/2610.01048" target="_blank">Network World Models as Environments
+    for Algorithm Design on Complex Systems</a> has been accepted to <strong>ICLR 2027</strong>!
+    A learned, action-conditioned world model stands in for Monte Carlo simulation as the evaluator
+    in LLM-driven algorithm design: best or tied in 138 of 141 settings, with rollouts up to 14.5× faster.
+    Joint work with Rishab Alagharu (co-first author) and the MICS Lab at Emory University (Prof. Liang Zhao).
+
 - date: "2026.10"
   icon: "📌"
   text: >

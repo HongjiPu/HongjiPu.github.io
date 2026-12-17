@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Publications"
-subtitle: "Manuscripts and preprints. Filter by research direction, or search by title, author, or topic."
+subtitle: "Accepted papers, manuscripts and preprints. Filter by research direction, or search by title, author, or topic."
 permalink: /publications/
 full_width: true
 ---

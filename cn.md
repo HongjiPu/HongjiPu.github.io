@@ -27,7 +27,7 @@ lang: zh-CN
 | --- | --- |
 | 可靠性与验证 | 记忆、信念与证据机制，让智能体行为可复现、可审计（CounterMem、BeliefRAG、Launder-Bench） |
 | 自我进化智能体 | 从经验与论文中持续吸收新能力，同时不偏离原始目标（Paper2LLM++、SkillOps） |
-| 网络世界模型 | 带干预语义的图上动力学建模，作为算法自动设计的评估环境（Network World Models） |
+| 网络世界模型 | 带干预语义的图上动力学建模，作为算法自动设计的评估环境（Network World Models，ICLR 2027 录用） |
 | 高效智能体基础设施 | 画像、路由与编排，让多模型系统在生产中养得起（RouteProfile） |
 | 教育 AI | 学习每次量表改动在评分边界上的效果，再决定是否提交（RubricWorld） |
 | 金融 AI | 从风险度量、衍生品定价、因子模型，到把波动率控制重构成路由问题（Beyond Forecasting 等，详见 Finance AI） |
@@ -36,7 +36,7 @@ lang: zh-CN
 
 ---
 
-## 论文（在投 / 预印本）
+## 论文（已录用 / 在投 / 预印本）
 
 <p style="color:var(--muted); font-size:.9rem;">† 表示共同第一作者</p>
 

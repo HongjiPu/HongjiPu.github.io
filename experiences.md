@@ -44,7 +44,7 @@ permalink: /experiences/
   <div class="entry__body">
     <p><strong>Method:</strong> Developed an action-conditioned graph world model that explicitly applies intervention semantics before learning the subsequent diffusion dynamics. Integrated the model into an LLM-driven algorithm discovery loop, where it supplies candidate evaluations and counterfactual feedback to guide program generation and refinement.</p>
     <p><strong>Results:</strong> Across eight network tasks and five diffusion models, the designed algorithms matched or exceeded the strongest reported baseline in <strong>138 of 141</strong> settings, with rollouts up to <strong>14.5×</strong> faster than Monte Carlo simulation.</p>
-    <p><strong>Links:</strong> <a href="https://arxiv.org/abs/2610.01048" target="_blank" rel="noopener">Paper (arXiv:2610.01048)</a> — under review at ICLR 2027.</p>
+    <p><strong>Links:</strong> <a href="https://arxiv.org/abs/2610.01048" target="_blank" rel="noopener">Paper (arXiv:2610.01048)</a> — accepted to <strong>ICLR 2027</strong>.</p>
   </div>
 </details>
 

@@ -438,7 +438,7 @@ pillars:
               diffusion models, the designed algorithms match or exceed the
               strongest reported baseline in 138 of 141 settings, with rollouts
               up to 14.5× faster than Monte Carlo simulation.
-            status: "Under review"
+            status: "Accepted"
             venue: "ICLR 2027 · arXiv:2610.01048"
             tags: ["Graph Learning", "World Models", "Algorithm Discovery"]
             links:
