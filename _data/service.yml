@@ -25,6 +25,9 @@ service:
   - role: "Reviewer"
     venue: "Agentic Labs Workshop at AAAI 2027"
 
+  - role: "Reviewer"
+    venue: "NAACL 2027 Student Research Workshop"
+
   - role: "Mentor"
     venue: "NAACL 2027 Student Research Workshop, Pre-Submission Mentorship Program"
 
